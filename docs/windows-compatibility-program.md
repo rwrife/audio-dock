@@ -27,7 +27,7 @@ Evidence labels are deliberately narrow: `simulated` means a fake backend; GitHu
 Run these commands from a supported Windows 10 22H2 or Windows 11 checkout. Redact endpoint IDs, device names, user paths, and process names before attaching output to an issue or pull request.
 
 ```powershell
-dotnet restore AudioDock.sln --locked-mode
+dotnet restore AudioDock.sln --runtime win-x64 --locked-mode
 dotnet test AudioDock.sln --configuration Release --no-restore --logger "console;verbosity=normal"
 dotnet run --project src/AudioDock.Diagnostics --configuration Release > inventory-redacted.json
 

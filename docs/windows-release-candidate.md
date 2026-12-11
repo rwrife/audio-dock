@@ -8,7 +8,7 @@ No MSIX or conventional installer has been selected yet. Selecting one requires 
 
 ## Producing and validating a package
 
-Run the following commands from a clean checkout on Windows. CI restores the solution in locked mode, and the package script also restores its `win-x64` runtime graph in locked mode using the committed lock files. Packaging therefore cannot silently change dependency resolution. It refuses to overwrite an existing output directory so stale files cannot become part of a candidate.
+Run the following commands from a clean checkout on Windows. CI and the documented evidence commands restore the solution with the `win-x64` runtime graph in locked mode; the package script repeats the app-specific locked restore. All runtime graphs are committed in the lock files, so packaging cannot silently change dependency resolution. It refuses to overwrite an existing output directory so stale files cannot become part of a candidate.
 
 ```powershell
 .\scripts\package-win-x64.ps1

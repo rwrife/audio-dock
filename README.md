@@ -88,7 +88,7 @@ The supported target remains **Windows 10 version 22H2 and Windows 11**. See [th
 Install a .NET 8 SDK, then run from the repository root:
 
 ```powershell
-dotnet restore AudioDock.sln --locked-mode
+dotnet restore AudioDock.sln --runtime win-x64 --locked-mode
 dotnet format AudioDock.sln --verify-no-changes --no-restore
 dotnet build AudioDock.sln --configuration Release --no-restore
 dotnet test AudioDock.sln --configuration Release --no-build
