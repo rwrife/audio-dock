@@ -27,7 +27,7 @@ jobs:
           cache-dependency-path: '**/packages.lock.json'
 
       - name: Restore locked dependencies
-        run: dotnet restore AudioDock.sln --locked-mode
+        run: dotnet restore AudioDock.sln --runtime win-x64 --locked-mode
 
       - name: Verify formatting and analyzers
         run: dotnet format AudioDock.sln --verify-no-changes --no-restore

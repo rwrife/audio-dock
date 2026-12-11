@@ -118,7 +118,7 @@ function Get-BaselineCommands {
     param([switch]$IncludeStartupProbe)
     $available = { $null -ne (Get-Command dotnet -ErrorAction SilentlyContinue) }
     $candidates = New-Object System.Collections.Generic.List[object]
-    $candidates.Add([pscustomobject]@{ Name = 'restore'; Available = $available; Block = { dotnet restore AudioDock.sln --locked-mode } })
+    $candidates.Add([pscustomobject]@{ Name = 'restore'; Available = $available; Block = { dotnet restore AudioDock.sln --runtime win-x64 --locked-mode } })
     $candidates.Add([pscustomobject]@{ Name = 'format'; Available = $available; Block = { dotnet format AudioDock.sln --verify-no-changes --no-restore } })
     $candidates.Add([pscustomobject]@{ Name = 'build'; Available = $available; Block = { dotnet build AudioDock.sln --configuration Release --no-restore } })
     $candidates.Add([pscustomobject]@{ Name = 'test'; Available = $available; Block = { dotnet test AudioDock.sln --configuration Release --no-build --logger "console;verbosity=normal" } })

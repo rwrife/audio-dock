@@ -29,7 +29,7 @@ scenario table below still requires a human on physical hardware.
 Equivalent manual commands (the collector wraps these):
 
 ```powershell
-dotnet restore AudioDock.sln --locked-mode
+dotnet restore AudioDock.sln --runtime win-x64 --locked-mode
 dotnet format AudioDock.sln --verify-no-changes --no-restore
 dotnet build AudioDock.sln --configuration Release --no-restore
 dotnet test AudioDock.sln --configuration Release --no-build --logger "console;verbosity=normal"
